@@ -37,25 +37,50 @@ const jokes=[["WHEN THE TEACHER SAYS","PICK A PARTNER 💀"],["ME: I'LL SLEEP EA
 function status(s){$('status').textContent=s}
 function draw(){x.clearRect(0,0,512,512);if(media){let w=media.videoWidth||media.naturalWidth||512,h=media.videoHeight||media.naturalHeight||512,k=Math.max(512/w,512/h);x.drawImage(media,(512-w*k)/2,(512-h*k)/2,w*k,h*k)}else if(generated){let g=generated;x.fillStyle=g.bg;x.fillRect(0,0,512,512);x.fillStyle=g.shape;x.globalAlpha=.22;x.beginPath();x.arc(g.cx,g.cy,g.radius,0,Math.PI*2);x.fill();x.globalAlpha=1;x.textAlign='center';x.textBaseline='middle';x.font='120px system-ui';x.fillText(g.icon,256,245);x.globalAlpha=.16;for(let i=0;i<8;i++)x.fillRect(i*72,0,2,512);x.globalAlpha=1}else{x.fillStyle='#f5c928';x.fillRect(0,0,512,512);x.fillStyle='#171717';x.textAlign='center';x.font='1000 55px system-ui';x.fillText('LOLME',256,245);x.font='800 18px system-ui';x.fillText('TAP GENERATE MEME',256,285)}x.textAlign='center';x.textBaseline='middle';let sz=+$('size').value||42;x.font='1000 '+sz+'px Impact,Arial Black,sans-serif';x.lineJoin='round';x.lineWidth=Math.max(3,sz*.11);x.strokeStyle='#000';x.fillStyle=$('textColor').value;[['topText',70],['bottomText',442]].forEach(([id,y])=>{let t=$(id).value.trim().toUpperCase();if(!t)return;let words=t.split(/\s+/),lines=[],line='';for(let w of words){let test=line?line+' '+w:w;if(x.measureText(test).width>460&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>{let yy=y-(Math.min(lines.length,3)-1)*sz*.52+i*sz*1.05;x.strokeText(v,256,yy);x.fillText(v,256,yy)})})}
 async function image(src,name){return new Promise((ok,no)=>{let im=new Image();im.crossOrigin='anonymous';im.onload=()=>{media=im;generated=null;$('source').textContent=name;draw();ok()};im.onerror=()=>no(Error('Image failed to load. Try uploading it instead.'));im.src=src})}
+let photoPool=[],photoIndex=0,photoPoolQuery='';
+function shufflePhotos(items){
+  for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
+  return items;
+}
+async function buildPhotoPool(query){
+  const terms=(query||'funny meme').trim();
+  const searches=[terms,terms+' photograph','funny animals','funny people','funny moments','reaction photograph'];
+  const results=await Promise.all(searches.map(async term=>{
+    const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(term+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime&iiurlwidth=1000&format=json&origin=*';
+    const response=await fetch(endpoint,{mode:'cors',cache:'no-store'});
+    if(!response.ok)return [];
+    const data=await response.json();
+    return Object.values(data.query?.pages||{}).filter(p=>{
+      const info=p.imageinfo?.[0],src=info?.thumburl||info?.url,mime=info?.mime||'';
+      const title=(p.title||'').toLowerCase();
+      return src&&/^https:\/\//i.test(src)&&mime==='image/jpeg'&&!/(emoji|emoticon|icon|smiley|sticker|logo|flag|clipart|vector)/i.test(title);
+    }).map(p=>({src:p.imageinfo[0].thumburl||p.imageinfo[0].url,name:p.title.replace(/^File:/,'').replace(/_/g,' ')}));
+  }));
+  const unique=new Map();
+  results.flat().forEach(item=>{if(!unique.has(item.src))unique.set(item.src,item)});
+  photoPool=shufflePhotos([...unique.values()]);
+  photoIndex=0;
+  photoPoolQuery=terms.toLowerCase();
+  if(!photoPool.length)throw Error('No suitable photos found for "'+terms+'". Try another keyword.');
+}
 async function searchFunnyImages(query){
   const terms=(query||'funny meme').trim();
-  const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(terms)+'&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*';
-  const response=await fetch(endpoint,{mode:'cors',cache:'no-store'});
-  if(!response.ok)throw Error('Image search service returned '+response.status+'. Try again.');
-  const data=await response.json();
-  const pages=Object.values(data.query?.pages||{}).filter(p=>{
-    const info=p.imageinfo?.[0];const src=info?.thumburl||info?.url;
-    return src&&/^https:\/\//i.test(src)&&!(/\.svg(\?|$)/i.test(src));
-  });
-  if(!pages.length)throw Error('No images found for "'+terms+'". Try another keyword.');
-  for(let i=pages.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pages[i],pages[j]]=[pages[j],pages[i]]}
+  if(photoPoolQuery!==terms.toLowerCase()||!photoPool.length)await buildPhotoPool(terms);
   let lastError;
-  for(const p of pages.slice(0,20)){
-    const info=p.imageinfo[0],src=info.thumburl||info.url;
-    try{await image(src,p.title.replace(/^File:/,'').replace(/_/g,' '));return true}
+  while(photoIndex<photoPool.length){
+    const item=photoPool[photoIndex++];
+    try{await image(item.src,item.name);return true}
     catch(e){lastError=e}
   }
-  throw lastError||Error('Search found images, but none could be loaded. Try another keyword.');
+  shufflePhotos(photoPool);
+  photoIndex=0;
+  while(photoIndex<photoPool.length){
+    const item=photoPool[photoIndex++];
+    try{await image(item.src,item.name);return true}
+    catch(e){lastError=e}
+  }
+  photoPool=[];
+  throw lastError||Error('Could not load the photos. Try another keyword.');
 }
 async function generateMeme(){
   const j=jokes[Math.floor(Math.random()*jokes.length)];
