@@ -182,6 +182,36 @@ $('loadUrl').onclick=()=>{let u=$('url').value.trim();if(!u)return status(lolmeL
 $('download').onclick=()=>{if(!media&&!generated)return status(lolmeLang.first);draw();try{c.toBlob(b=>{if(!b)return status(lolmeLang.exportFail);let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lolme-meme.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status(lolmeLang.downloaded)},'image/png')}catch(e){status(lolmeLang.uploadLocal) }};
 $('theme').onchange=()=>{const t=$('theme').value;document.body.dataset.theme=t;localStorage.setItem('lolme-theme',t);closeMenu()};
 try{let theme=localStorage.getItem('lolme-theme')||'yellow';if(!['yellow','dark','light'].includes(theme))theme='yellow';$('theme').value=theme;document.body.dataset.theme=theme}catch{}
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});$('install').onclick=async()=>{closeMenu();if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else{status('Opsi instalasi belum tersedia di browser ini. Coba menu browser lalu pilih Tambahkan ke layar utama.')}};
+const installButton=$('install');
+function isAppInstalled(){
+  return window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    window.navigator.standalone===true;
+}
+function syncInstallButton(){
+  installButton.classList.toggle('hidden',isAppInstalled());
+}
+syncInstallButton();
+window.addEventListener('appinstalled',()=>{
+  installButton.classList.add('hidden');
+  deferred=null;
+});
+window.matchMedia('(display-mode: standalone)').addEventListener?.('change',syncInstallButton);
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferred=e;
+  syncInstallButton();
+});
+installButton.onclick=async()=>{
+  closeMenu();
+  if(deferred){
+    deferred.prompt();
+    const choice=await deferred.userChoice;
+    deferred=null;
+    if(choice.outcome==='accepted')installButton.classList.add('hidden');
+  }else{
+    status('Opsi instalasi belum tersedia di browser ini. Coba menu browser lalu pilih Tambahkan ke layar utama.');
+  }
+};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));draw();
 </script></body></html>
