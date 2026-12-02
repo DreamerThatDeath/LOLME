@@ -57,6 +57,8 @@ en:{install:'＋ Install',hero:'MAKE IT MEME. LOL.',desc:'Generate a meme in one
 function setLanguage(lang){
  const t=languageCopy[lang]||languageCopy.id;
  document.documentElement.lang=lang;
+ document.querySelector('.brand small').textContent=lang==='id'?'BUAT MEME.':'MAKE IT MEME.';
+ document.querySelector('.eyebrow').textContent=lang==='id'?'MESIN KEKACAUAN KECIL INTERNET':"THE INTERNET'S LITTLE CHAOS MACHINE";
  $('install').textContent=t.install;
  document.querySelector('.hero h1').textContent=t.hero;
  document.querySelector('.hero p').textContent=t.desc;
