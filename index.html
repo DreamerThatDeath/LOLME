@@ -44,24 +44,33 @@ function shufflePhotos(items){
 }
 async function buildPhotoPool(query){
   const terms=(query||'funny meme').trim();
-  const searches=[terms,terms+' photograph','funny animals','funny people','funny moments','reaction photograph'];
+  const searches=[
+    terms,terms+' photograph','funny animals','funny cats','funny dogs',
+    'funny people reaction','awkward moment photograph','surprised reaction',
+    'funny facial expression','animal silly moment','unexpected funny moment',
+    'sports funny moment','school funny moment','gaming reaction',
+    'funny birds','funny wildlife','comedy reaction photo','meme reaction photograph'
+  ];
   const results=await Promise.all(searches.map(async term=>{
-    const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(term+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime&iiurlwidth=1000&format=json&origin=*';
-    const response=await fetch(endpoint,{mode:'cors',cache:'no-store'});
-    if(!response.ok)return [];
-    const data=await response.json();
-    return Object.values(data.query?.pages||{}).filter(p=>{
-      const info=p.imageinfo?.[0],src=info?.thumburl||info?.url,mime=info?.mime||'';
-      const title=(p.title||'').toLowerCase();
-      return src&&/^https:\/\//i.test(src)&&mime==='image/jpeg'&&!/(emoji|emoticon|icon|smiley|sticker|logo|flag|clipart|vector)/i.test(title);
-    }).map(p=>({src:p.imageinfo[0].thumburl||p.imageinfo[0].url,name:p.title.replace(/^File:/,'').replace(/_/g,' ')}));
+    try{
+      const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(term)+'&prop=imageinfo&iiprop=url|mime&iiurlwidth=1000&format=json&origin=*';
+      const response=await fetch(endpoint,{mode:'cors',cache:'no-store'});
+      if(!response.ok)return [];
+      const data=await response.json();
+      return Object.values(data.query?.pages||{}).filter(p=>{
+        const info=p.imageinfo?.[0],src=info?.thumburl||info?.url,mime=info?.mime||'';
+        const title=(p.title||'').toLowerCase();
+        return src&&/^https:\/\//i.test(src)&&['image/jpeg','image/png','image/webp'].includes(mime)&&!/(emoji|emoticon|icon|smiley|sticker|logo|flag|clipart|vector|diagram|screenshot|text meme)/i.test(title);
+      }).map(p=>({src:p.imageinfo[0].thumburl||p.imageinfo[0].url,name:p.title.replace(/^File:/,'').replace(/_/g,' '),category:term}));
+    }catch{return []}
   }));
   const unique=new Map();
   results.flat().forEach(item=>{if(!unique.has(item.src))unique.set(item.src,item)});
-  photoPool=shufflePhotos([...unique.values()]);
+  const all=[...unique.values()];
+  if(!all.length)throw Error('No suitable photos found. Try another keyword.');
+  photoPool=shufflePhotos(all);
   photoIndex=0;
   photoPoolQuery=terms.toLowerCase();
-  if(!photoPool.length)throw Error('No suitable photos found for "'+terms+'". Try another keyword.');
 }
 async function searchFunnyImages(query){
   const terms=(query||'funny meme').trim();
