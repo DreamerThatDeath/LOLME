@@ -84,7 +84,12 @@ function setLanguage(lang){
  $('theme').options[0].text=lang==='id'?'Kuning':'Yellow';$('theme').options[1].text=lang==='id'?'Gelap':'Dark';$('theme').options[2].text=lang==='id'?'Terang':'Light';
  window.lolmeLang=t;
 }
-const menuToggle=$('menuToggle'),menuPanel=$('menuPanel');\nfunction closeMenu(){menuPanel.hidden=true;menuToggle.setAttribute('aria-expanded','false')}\nmenuToggle.addEventListener('click',()=>{menuPanel.hidden=!menuPanel.hidden;menuToggle.setAttribute('aria-expanded',String(!menuPanel.hidden))});\ndocument.addEventListener('click',e=>{if(!menuPanel.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});\ndocument.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});\n$('language').value='id';
+const menuToggle=$('menuToggle'),menuPanel=$('menuPanel');
+function closeMenu(){menuPanel.hidden=true;menuToggle.setAttribute('aria-expanded','false')}
+menuToggle.addEventListener('click',()=>{menuPanel.hidden=!menuPanel.hidden;menuToggle.setAttribute('aria-expanded',String(!menuPanel.hidden))});
+document.addEventListener('click',e=>{if(!menuPanel.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+$('language').value='id';
 try{$('language').value=localStorage.getItem('lolme-language')||'id'}catch{}
 $('language').addEventListener('change',()=>{try{localStorage.setItem('lolme-language',$('language').value)}catch{}setLanguage($('language').value);closeMenu()});
 setLanguage($('language').value);
