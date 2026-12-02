@@ -9,7 +9,7 @@
 :root{--bg:#f5c928;--panel:#fff5c5;--ink:#171717;--muted:#655719;--accent:#171717;--line:#ddbb26}
 [data-theme=dark]{--bg:#111210;--panel:#1d201b;--ink:#f6f5ef;--muted:#aaa99f;--accent:#f5c928;--line:#34372f}
 [data-theme=light]{--bg:#f6f2e8;--panel:#fffdf6;--ink:#171717;--muted:#777;--accent:#f5c928;--line:#e7dfca}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif;transition:.2s}button,input,select{font:inherit}button{cursor:pointer;border:0}.top,main{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:26px;font-weight:1000;letter-spacing:-1px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}.actions{display:flex;gap:8px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.hero{margin:22px 0 26px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--muted)}h1{font-size:clamp(42px,8vw,72px);line-height:.9;letter-spacing:-4px;margin:10px 0}.hero p{color:var(--muted);max-width:520px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}.head{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:900}.stage{padding:16px;background:color-mix(in srgb,var(--panel),var(--bg) 30%)}canvas{display:block;width:min(100%,520px);aspect-ratio:1;margin:auto;background:#ddd;border-radius:12px}.controls{padding:16px;display:grid;gap:13px}.field{display:grid;gap:6px}.field label,.label{font-size:11px;font-weight:900;color:var(--muted)}input[type=text],input[type=url],select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}input[type=color]{width:42px;height:30px;border:0;background:none}.btn{padding:11px 14px;border-radius:11px;font-size:12px;font-weight:900;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.primary{background:var(--accent);color:var(--panel);border-color:var(--accent)}.row{display:flex;gap:8px}.row>*{flex:1}.palette{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swatch{display:flex;align-items:center;justify-content:space-between;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:11px}.status{font-size:11px;color:var(--muted);min-height:18px}.note{font-size:11px;color:var(--muted);line-height:1.5}.footer{text-align:center;padding:26px;color:var(--muted);font-size:11px}.hidden{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif;transition:.2s}button,input,select{font:inherit}button{cursor:pointer;border:0}.top,main{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:26px;font-weight:1000;letter-spacing:-1px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}.actions{display:flex;gap:8px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.hero{margin:22px 0 26px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--muted)}h1{font-size:clamp(42px,8vw,72px);line-height:.9;letter-spacing:-4px;margin:10px 0}.hero p{color:var(--muted);max-width:520px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}.head{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:900}.stage{padding:16px;background:color-mix(in srgb,var(--panel),var(--bg) 30%)}canvas{display:block;width:min(100%,520px);aspect-ratio:1;margin:auto;background:#ddd;border-radius:12px}.controls{padding:16px;display:grid;gap:13px}.field{display:grid;gap:6px}.field label,.label{font-size:11px;font-weight:900;color:var(--muted)}input[type=text],input[type=url],select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}.btn{padding:11px 14px;border-radius:11px;font-size:12px;font-weight:900;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.primary{background:var(--accent);color:var(--panel);border-color:var(--accent)}.row{display:flex;gap:8px}.row>*{flex:1}.status{font-size:11px;color:var(--muted);min-height:18px}.note{font-size:11px;color:var(--muted);line-height:1.5}.footer{text-align:center;padding:26px;color:var(--muted);font-size:11px}.hidden{display:none!important}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.top,main{padding:13px}.hero{margin:12px 0 20px}.card{border-radius:16px}}
 </style></head>
 <body data-theme="yellow">
@@ -28,8 +28,7 @@
 <div class="row"><button class="btn" id="caption">RANDOM CAPTION</button><button class="btn" id="clear">CLEAR TEXT</button></div>
 <div class="row"><div class="field"><label>TEXT SIZE</label><input id="size" type="range" min="18" max="64" value="42"></div><div class="field"><label>TEXT COLOR</label><select id="textColor"><option value="#fff">White</option><option value="#ffff00">Yellow</option><option value="#000">Black</option></select></div></div>
 <button class="btn primary" id="download">⬇ DOWNLOAD MEME (.PNG)</button>
-<div class="field"><label>CUSTOM COLOR THEME</label><div class="palette">
-<label class="swatch">Background <input type="color" id="bg" value="#f5c928"></label><label class="swatch">Cards <input type="color" id="panel" value="#fff5c5"></label><label class="swatch">Text <input type="color" id="ink" value="#171717"></label><label class="swatch">Muted <input type="color" id="muted" value="#655719"></label><label class="swatch">Accent <input type="color" id="accent" value="#171717"></label><label class="swatch">Borders <input type="color" id="line" value="#ddbb26"></label></div><div class="row"><button class="btn" id="apply">APPLY COLORS</button><button class="btn" id="reset">RESET</button></div></div>
+
 <div class="status" id="status" role="status"></div>
 </div></aside></section><footer class="footer">Made for maximum <b>LOL</b>. LOLME © 2026</footer></main>
 <script>
@@ -38,10 +37,45 @@ const jokes=[["WHEN THE TEACHER SAYS","PICK A PARTNER 💀"],["ME: I'LL SLEEP EA
 function status(s){$('status').textContent=s}
 function draw(){x.clearRect(0,0,512,512);if(media){let w=media.videoWidth||media.naturalWidth||512,h=media.videoHeight||media.naturalHeight||512,k=Math.max(512/w,512/h);x.drawImage(media,(512-w*k)/2,(512-h*k)/2,w*k,h*k)}else if(generated){let g=generated;x.fillStyle=g.bg;x.fillRect(0,0,512,512);x.fillStyle=g.shape;x.globalAlpha=.22;x.beginPath();x.arc(g.cx,g.cy,g.radius,0,Math.PI*2);x.fill();x.globalAlpha=1;x.textAlign='center';x.textBaseline='middle';x.font='120px system-ui';x.fillText(g.icon,256,245);x.globalAlpha=.16;for(let i=0;i<8;i++)x.fillRect(i*72,0,2,512);x.globalAlpha=1}else{x.fillStyle='#f5c928';x.fillRect(0,0,512,512);x.fillStyle='#171717';x.textAlign='center';x.font='1000 55px system-ui';x.fillText('LOLME',256,245);x.font='800 18px system-ui';x.fillText('TAP GENERATE MEME',256,285)}x.textAlign='center';x.textBaseline='middle';let sz=+$('size').value||42;x.font='1000 '+sz+'px Impact,Arial Black,sans-serif';x.lineJoin='round';x.lineWidth=Math.max(3,sz*.11);x.strokeStyle='#000';x.fillStyle=$('textColor').value;[['topText',70],['bottomText',442]].forEach(([id,y])=>{let t=$(id).value.trim().toUpperCase();if(!t)return;let words=t.split(/\s+/),lines=[],line='';for(let w of words){let test=line?line+' '+w:w;if(x.measureText(test).width>460&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);lines.slice(0,3).forEach((v,i)=>{let yy=y-(Math.min(lines.length,3)-1)*sz*.52+i*sz*1.05;x.strokeText(v,256,yy);x.fillText(v,256,yy)})})}
 async function image(src,name){return new Promise((ok,no)=>{let im=new Image();im.crossOrigin='anonymous';im.onload=()=>{media=im;generated=null;$('source').textContent=name;draw();ok()};im.onerror=()=>no(Error('Image failed to load. Try uploading it instead.'));im.src=src})}
-async function searchFunnyImages(query){const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=35&gsrsearch='+encodeURIComponent(query+' filetype:bitmap')+'&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*';const response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw Error('Image search is temporarily unavailable.');const data=await response.json();const pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url);if(!pages.length)throw Error('No matching images found. Try another search.');for(let i=pages.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pages[i],pages[j]]=[pages[j],pages[i]]}let lastError;for(const p of pages.slice(0,12)){const info=p.imageinfo[0],src=info.thumburl||info.url;if(!src||!/^https:\/\//i.test(src))continue;try{await image(src,p.title.replace(/^File:/,'').replace(/_/g,' '));return true}catch(e){lastError=e}}throw lastError||Error('Could not load any of the matching images.')}
-async function generateMeme(){const j=jokes[Math.floor(Math.random()*jokes.length)];$('random').disabled=true;$('searchImages').disabled=true;status('Searching the internet for funny images...');try{await searchFunnyImages($('imageSearch').value.trim()||'funny meme');$('topText').value=j[0];$('bottomText').value=j[1];draw();status('Funny image found! Add captions or download your meme.')}catch(e){status(e.message||'Could not find an image. Try another keyword.');$('source').textContent='No image loaded. Try a different search or upload your own.'}finally{$('random').disabled=false;$('searchImages').disabled=false}}
+async function searchFunnyImages(query){
+  const terms=(query||'funny meme').trim();
+  const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(terms)+'&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*';
+  const response=await fetch(endpoint,{mode:'cors',cache:'no-store'});
+  if(!response.ok)throw Error('Image search service returned '+response.status+'. Try again.');
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{}).filter(p=>{
+    const info=p.imageinfo?.[0];const src=info?.thumburl||info?.url;
+    return src&&/^https:\/\//i.test(src)&&!(/\.svg(\?|$)/i.test(src));
+  });
+  if(!pages.length)throw Error('No images found for "'+terms+'". Try another keyword.');
+  for(let i=pages.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pages[i],pages[j]]=[pages[j],pages[i]]}
+  let lastError;
+  for(const p of pages.slice(0,20)){
+    const info=p.imageinfo[0],src=info.thumburl||info.url;
+    try{await image(src,p.title.replace(/^File:/,'').replace(/_/g,' '));return true}
+    catch(e){lastError=e}
+  }
+  throw lastError||Error('Search found images, but none could be loaded. Try another keyword.');
+}
+async function generateMeme(){
+  const j=jokes[Math.floor(Math.random()*jokes.length)];
+  $('random').disabled=true;$('searchImages').disabled=true;
+  status('Searching for a funny image...');
+  try{
+    await searchFunnyImages($('imageSearch').value);
+    $('topText').value=j[0];$('bottomText').value=j[1];draw();
+    status('Meme generated! You can edit the captions now.');
+  }catch(e){status(e.message||'Could not find an image. Try another search.')}
+  finally{$('random').disabled=false;$('searchImages').disabled=false}
+}
 $('random').onclick=generateMeme;
-$('searchImages').onclick=async()=>{const oldTop=$('topText').value,oldBottom=$('bottomText').value;$('searchImages').disabled=true;$('random').disabled=true;status('Searching the internet...');try{await searchFunnyImages($('imageSearch').value.trim()||'funny meme');draw();status('Image found! Add your captions.')}catch(e){status(e.message||'Search failed. Try another keyword.')}finally{$('searchImages').disabled=false;$('random').disabled=false}};
+$('searchImages').onclick=async()=>{
+  $('searchImages').disabled=true;$('random').disabled=true;
+  status('Searching the internet...');
+  try{await searchFunnyImages($('imageSearch').value);status('Image loaded! Add your captions.')}
+  catch(e){status(e.message||'Search failed. Try another keyword.')}
+  finally{$('searchImages').disabled=false;$('random').disabled=false}
+};
 $('imageSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchImages').click()});
 $('caption').onclick=()=>{let j=jokes[Math.floor(Math.random()*jokes.length)];$('topText').value=j[0];$('bottomText').value=j[1];draw()};
 ['topText','bottomText','size','textColor'].forEach(id=>$(id).addEventListener('input',draw));$('clear').onclick=()=>{$('topText').value='';$('bottomText').value='';draw()};
@@ -49,11 +83,8 @@ $('file').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.type.startsWith
 $('capture').onclick=()=>{let v=$('video');if(!v.videoWidth)return status('Wait for the video to load.');media=v;generated=null;$('source').textContent='Captured video frame';draw();status('Frame captured!')};
 $('loadUrl').onclick=()=>{let u=$('url').value.trim();if(!u)return status('Paste a direct media URL.');if(/\.(mp4|webm|ogg)(\?|$)/i.test(u)){$('video').src=u;$('video').classList.remove('hidden');$('capture').classList.remove('hidden')}else image(u,'External image').then(()=>status('Image loaded.')).catch(e=>status(e.message))};
 $('download').onclick=()=>{if(!media&&!generated)return status('Generate a meme or upload an image first!');draw();try{c.toBlob(b=>{if(!b)return status('Export failed.');let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lolme-meme.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status('Meme downloaded!')},'image/png')}catch(e){status('This image blocks export. Upload it locally.') }};
-const keys=['bg','panel','ink','muted','accent','line'],defaults=['#f5c928','#fff5c5','#171717','#655719','#171717','#ddbb26'];
-function apply(){keys.forEach(k=>document.documentElement.style.setProperty('--'+k,$(k).value));localStorage.setItem('lolme-colors',JSON.stringify(keys.map(k=>$(k).value)));localStorage.setItem('lolme-theme',$('theme').value)}
-$('apply').onclick=apply;$('reset').onclick=()=>{keys.forEach((k,i)=>$(k).value=defaults[i]);$('theme').value='yellow';document.body.dataset.theme='yellow';keys.forEach((k,i)=>document.documentElement.style.setProperty('--'+k,defaults[i]));localStorage.removeItem('lolme-colors');localStorage.setItem('lolme-theme','yellow')};
-$('theme').onchange=()=>{let t=$('theme').value;document.body.dataset.theme=t;localStorage.setItem('lolme-theme',t)};
-try{let saved=JSON.parse(localStorage.getItem('lolme-colors')||'null');let theme=localStorage.getItem('lolme-theme')||'yellow';if(!['yellow','dark','light'].includes(theme))theme='yellow';$('theme').value=theme;document.body.dataset.theme=theme;if(saved){keys.forEach((k,i)=>{if(saved[i]){$(k).value=saved[i];document.documentElement.style.setProperty('--'+k,saved[i])}})}}catch{}
+$('theme').onchange=()=>{const t=$('theme').value;document.body.dataset.theme=t;localStorage.setItem('lolme-theme',t)};
+try{let theme=localStorage.getItem('lolme-theme')||'yellow';if(!['yellow','dark','light'].includes(theme))theme='yellow';$('theme').value=theme;document.body.dataset.theme=theme}catch{}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});$('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true}};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));draw();
 </script></body></html>
